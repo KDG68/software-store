@@ -541,9 +541,9 @@ SoftwareStore.Pages = (() => {
 
     if (_accountTab === 'profile') {
       tabContent = `
-        <div class="account-profile">
-          <div class="account-profile__header">
-            <div class="account-profile__avatar">${Utils.getInitials(user.name)}</div>
+        <div class="account__profile-card">
+          <div class="account__profile-header">
+            <div class="account__avatar-large">${Utils.getInitials(user.name)}</div>
             <div class="account-profile__meta">
               <h2 class="account-profile__name">${user.name}</h2>
               <p class="account-profile__email">${user.email}</p>
@@ -581,7 +581,7 @@ SoftwareStore.Pages = (() => {
         : Components.emptyState('package', 'Chưa có đơn hàng', 'Bạn chưa đặt đơn hàng nào. Hãy bắt đầu mua sắm!', 'Mua Sắm Ngay', '#/store');
     } else if (_accountTab === 'wishlist') {
       tabContent = wishlistItems.length > 0
-        ? `<div class="store-grid">${wishlistItems.map(p => Components.productCard(p)).join('')}</div>`
+        ? `<div class="wishlist-grid">${wishlistItems.map(p => Components.productCard(p)).join('')}</div>`
         : Components.emptyState('heart', 'Danh sách trống', 'Bạn chưa thêm sản phẩm nào vào yêu thích.', 'Khám Phá Ngay', '#/store');
     }
 
@@ -589,17 +589,17 @@ SoftwareStore.Pages = (() => {
       ${pageHero('Tài Khoản', 'Quản lý tài khoản và đơn hàng của bạn')}
       <section class="section">
         <div class="container">
-          <div class="account-layout">
-            <aside class="account-sidebar scroll-reveal">
+          <div class="account">
+            <aside class="account__sidebar scroll-reveal">
               ${tabs.map(tab => `
-                <button class="account-sidebar__tab ${_accountTab === tab.id ? 'is-active' : ''}"
+                <button class="account__sidebar-btn ${_accountTab === tab.id ? 'is-active' : ''}"
                   data-action="accountTab" data-tab="${tab.id}">
                   <i data-lucide="${tab.icon}"></i>
                   <span>${tab.label}</span>
                 </button>
               `).join('')}
             </aside>
-            <div class="account-content scroll-reveal">
+            <div class="account__content scroll-reveal">
               ${tabContent}
             </div>
           </div>

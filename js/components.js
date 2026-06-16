@@ -257,13 +257,22 @@ SoftwareStore.Components = {
           <span class="badge badge--${status.badge}">${status.label}</span>
         </div>
         <div class="order-card__items">
-          ${order.items.map(item => `
-            <div class="order-card__item">
-              <span>${item.productIcon || '📦'} ${item.productName} (${item.planName})</span>
-              <span>×${item.quantity}</span>
-              <span>${Utils.formatCurrency(item.price * item.quantity * (1 - (item.discount || 0) / 100))}</span>
-            </div>
-          `).join('')}
+          ${order.items.map(item => {
+            const isImage = item.productIcon && (item.productIcon.includes('.') || item.productIcon.startsWith('http'));
+            const iconHtml = isImage 
+              ? `<img src="${item.productIcon}" style="width: 20px; height: 20px; object-fit: cover; border-radius: 50%; vertical-align: middle; margin-right: 6px;">`
+              : `<span style="margin-right: 6px;">${item.productIcon || '📦'}</span>`;
+            return `
+              <div class="order-card__item">
+                <span style="display: inline-flex; align-items: center;">
+                  ${iconHtml}
+                  <span>${item.productName} (${item.planName})</span>
+                </span>
+                <span>×${item.quantity}</span>
+                <span>${Utils.formatCurrency(item.price * item.quantity * (1 - (item.discount || 0) / 100))}</span>
+              </div>
+            `;
+          }).join('')}
         </div>
         <div class="order-card__footer">
           <span class="order-card__payment">${paymentLabels[order.paymentMethod] || order.paymentMethod}</span>
